@@ -1,0 +1,6 @@
+{
+  "watch": ["src"],
+  "ext": "js,json",
+  "ignore": ["src/downloads/**/*", "downloads/**/*", "node_modules/**", "*.log", "**/*.mp4", "**/*.webp", "**/*.mp3", "**/*.m4a"],
+  "delay": "2000"
+}

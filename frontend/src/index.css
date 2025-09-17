@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App theme tokens: consistent light/dark surfaces, borders, and text */
+@layer base {
+	:root {
+		--bg: 255 255 255;          /* white */
+		--fg: 24 24 27;             /* zinc-900 */
+		--muted: 113 113 122;       /* zinc-500 */
+		--border: 228 228 231;      /* zinc-200 */
+		--surface: 255 255 255;     /* card bg */
+		--surface-elev: 250 250 250;/* subtle elevated bg */
+		--accent: 220 38 38;        /* red-600 */
+	}
+	.dark {
+		--bg: 15 15 15;             /* near-youtube dark */
+		--fg: 244 244 245;           /* zinc-100 */
+		--muted: 196 196 203;        /* zinc-300 (slightly brighter for readability) */
+		--border: 255 255 255 / 0.12;/* subtle but visible */
+		--surface: 24 24 27;         /* zinc-900 */
+		--surface-elev: 39 39 42;    /* zinc-800 */
+		--accent: 220 38 38;         /* red-600 */
+	}
+	body {
+		@apply bg-[rgb(var(--bg))] text-[rgb(var(--fg))];
+	}
+	/* Ensure the .dark app container also gets token-applied colors when dark is applied on a child container */
+	.dark {
+		background-color: rgb(var(--bg));
+		color: rgb(var(--fg));
+	}
+}
+
+/* Component helpers to avoid repeating long class lists */
+@layer components {
+	.card {
+		@apply rounded-2xl border bg-[rgb(var(--surface))] shadow-sm;
+		border-color: color-mix(in oklab, rgb(var(--border)), transparent 0%);
+	}
+	.chip {
+		@apply rounded-xl border px-3 py-2 text-sm transition;
+		border-color: color-mix(in oklab, rgb(var(--border)), transparent 0%);
+		background-color: color-mix(in oklab, rgb(var(--surface-elev)), transparent 0%);
+	}
+	.chip-hover:hover {
+		@apply border-zinc-300 dark:border-white/30;
+	}
+	.chip-active {
+		@apply border-red-600 bg-red-600 text-white shadow;
+	}
+	.control {
+		@apply rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2;
+		border-color: color-mix(in oklab, rgb(var(--border)), transparent 0%);
+		background-color: color-mix(in oklab, rgb(var(--surface-elev)), transparent 0%);
+	}
+	.control:focus {
+		@apply ring-red-500/20 border-red-500;
+	}
+	.control::placeholder {
+		color: rgb(var(--muted));
+		opacity: 1; /* keep readable */
+	}
+	.control:disabled,
+	.control[aria-disabled="true"] {
+		color: rgb(var(--muted));
+		cursor: not-allowed;
+		filter: none;
+		opacity: 1; /* avoid too-low contrast */
+	}
+	.muted {
+		color: rgb(var(--muted));
+	}
+}

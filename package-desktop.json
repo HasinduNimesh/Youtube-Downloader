@@ -1,0 +1,33 @@
+{
+  "name": "streamsave-desktop",
+  "version": "1.0.0",
+  "description": "StreamSave YouTube Downloader - Desktop Edition",
+  "main": "StreamSave-Desktop.bat",
+  "scripts": {
+    "start": "StreamSave-Desktop.bat",
+    "start:ps": "powershell -ExecutionPolicy Bypass -File StreamSave-Desktop.ps1",
+    "install-deps": "cd frontend && npm install && cd ../backend && npm install",
+    "build": "cd frontend && npm run build && cd ../backend && npm run build",
+    "setup": "npm run install-deps && npm run build",
+    "create-shortcut": "powershell -Command \"$WshShell = New-Object -comObject WScript.Shell; $Shortcut = $WshShell.CreateShortcut([Environment]::GetFolderPath('Desktop') + '\\StreamSave YouTube Downloader.lnk'); $Shortcut.TargetPath = (Get-Location).Path + '\\StreamSave-Desktop.bat'; $Shortcut.WorkingDirectory = (Get-Location).Path; $Shortcut.IconLocation = (Get-Location).Path + '\\assets\\icon.ico'; $Shortcut.Description = 'StreamSave YouTube Downloader - Professional video downloader'; $Shortcut.Save()\"",
+    "package": "npm run build && npm run create-shortcut"
+  },
+  "keywords": [
+    "youtube",
+    "downloader",
+    "video",
+    "audio",
+    "desktop",
+    "yt-dlp"
+  ],
+  "author": "StreamSave Team",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "os": [
+    "win32"
+  ]
+}
